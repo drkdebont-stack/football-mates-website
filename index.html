@@ -1,100 +1,246 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Football Mates - The ultimate football coaching companion.">
-<title>Football Mates | Football Coaching Made Smarter</title>
-
+<meta name="description" content="Football Mates. Predict football scores, challenge your friends and compete for bragging rights.">
+<title>Football Mates | Predict. Compete. Brag.</title>
 <style>
-* {
-    box-sizing: border-box;
+:root {
+  --bg: #090b0d;
+  --panel: #14181b;
+  --lime: #c6ff00;
+  --white: #f7f8f5;
+  --muted: #9ba3a8;
+  --border: #292f32;
 }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-    background: #101827;
-    color: white;
+  background: var(--bg);
+  color: var(--white);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
 }
+a { color: inherit; text-decoration: none; }
+.container { width: min(1120px, 90%); margin: auto; }
+
 header {
-    padding: 25px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #293449;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: rgba(9,11,13,.95);
+  backdrop-filter: blur(12px);
+  z-index: 10;
+}
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 .logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: #42d392;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -1px;
 }
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 25px;
+.logo span { color: var(--lime); }
+nav { display: flex; gap: 30px; align-items: center; }
+nav a { font-size: 14px; color: #c5c9ca; }
+nav a:hover { color: var(--lime); }
+.nav-button {
+  background: var(--lime);
+  color: #101400;
+  padding: 10px 19px;
+  border-radius: 7px;
+  font-weight: 800;
 }
+.menu { display: none; }
+
 .hero {
-    text-align: center;
-    padding: 110px 20px;
+  padding: 110px 0 95px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 15%, rgba(198,255,0,.10), transparent 55%);
 }
-.hero h1 {
-    font-size: clamp(38px, 7vw, 64px);
-    margin-bottom: 20px;
+.eyebrow {
+  color: var(--lime);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
-.hero h1 span {
-    color: #42d392;
+h1 {
+  font-size: clamp(48px, 8vw, 88px);
+  line-height: 1.02;
+  letter-spacing: -5px;
+  font-weight: 950;
+  max-width: 900px;
+  margin: 25px auto;
 }
-.hero p {
-    font-size: 20px;
-    color: #b8c2d1;
-    max-width: 650px;
-    margin: auto;
-    line-height: 1.6;
+h1 span { color: var(--lime); }
+.hero-description {
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 18px;
+  margin: 0 auto 32px;
+}
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 .button {
-    display: inline-block;
-    margin-top: 35px;
-    padding: 15px 30px;
-    background: #42d392;
-    color: #101827;
-    border-radius: 8px;
-    font-weight: bold;
-    text-decoration: none;
+  padding: 14px 25px;
+  border-radius: 7px;
+  font-weight: 800;
+  display: inline-block;
 }
-.features {
-    padding: 65px 8%;
-    background: #172235;
-    text-align: center;
+.primary { background: var(--lime); color: #101400; }
+.secondary { border: 1px solid #444c50; color: white; }
+.primary:hover { background: #dcff72; }
+.secondary:hover { border-color: var(--lime); }
+
+.hero-note {
+  margin-top: 25px;
+  color: #899194;
+  font-size: 13px;
 }
-.features h2 {
-    font-size: 32px;
+
+.stats {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 28px 0;
 }
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  text-align: center;
+  gap: 20px;
+}
+.stat strong { display: block; font-size: 19px; }
+.stat small { color: var(--muted); }
+
+section { padding: 85px 0; }
+.section-heading { text-align: center; margin-bottom: 48px; }
+.section-heading h2 {
+  font-size: clamp(32px,5vw,48px);
+  letter-spacing: -2px;
+  line-height: 1.15;
+  margin: 12px 0;
+}
+.section-heading p { color: var(--muted); max-width: 590px; margin: auto; }
+
 .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-    margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
 }
 .card {
-    background: #202e43;
-    padding: 30px;
-    border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 30px;
+  transition: .2s;
 }
-.card h3 {
-    color: #42d392;
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--lime);
 }
-.card p {
-    color: #b8c2d1;
-    line-height: 1.6;
+.card-number { color: var(--lime); font-size: 13px; font-weight: 900; }
+.card h3 { font-size: 21px; margin: 18px 0 10px; }
+.card p { color: var(--muted); font-size: 14px; }
+
+.competition {
+  background: #101417;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
+.competition-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+.competition h2 {
+  font-size: clamp(35px,5vw,53px);
+  line-height: 1.1;
+  letter-spacing: -2px;
+  margin: 15px 0;
+}
+.competition p { color: var(--muted); margin-bottom: 20px; }
+
+.leaderboard {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 24px;
+}
+.leaderboard h3 { margin-bottom: 20px; }
+.player {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 5px;
+  border-bottom: 1px solid var(--border);
+}
+.player:last-child { border: 0; }
+.player-name { display: flex; gap: 13px; align-items: center; }
+.rank { color: var(--lime); font-weight: 900; width: 20px; }
+.points { color: var(--lime); font-weight: 800; }
+
+.ai-section { text-align: center; }
+.ai-box {
+  max-width: 780px;
+  margin: auto;
+  padding: 50px 35px;
+  background: linear-gradient(135deg,#182000,#14181b 70%);
+  border: 1px solid #506400;
+  border-radius: 16px;
+}
+.ai-box h2 { font-size: 36px; margin: 12px 0; }
+.ai-box p { color: #b4bdac; max-width: 580px; margin: auto; }
+
+.final-cta {
+  text-align: center;
+  padding: 95px 20px;
+  background: radial-gradient(ellipse at center,rgba(198,255,0,.09),transparent 65%);
+}
+.final-cta h2 {
+  font-size: clamp(38px,6vw,62px);
+  line-height: 1.1;
+  letter-spacing: -3px;
+  margin: 15px 0;
+}
+.final-cta p { color: var(--muted); margin-bottom: 28px; }
+
 footer {
-    text-align: center;
-    padding: 40px 20px;
-    color: #9ba8ba;
+  border-top: 1px solid var(--border);
+  padding: 35px 0;
 }
-footer a {
-    color: #42d392;
-    margin: 0 10px;
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+}
+footer a:hover { color: var(--lime); }
+
+@media(max-width:750px) {
+  nav { display: none; }
+  .menu { display: block; color: var(--lime); font-size: 25px; }
+  .hero { padding: 80px 0 65px; }
+  h1 { letter-spacing: -2px; }
+  .cards { grid-template-columns: 1fr; }
+  .competition-grid { grid-template-columns: 1fr; gap: 35px; }
+  .stats-grid { grid-template-columns: 1fr; gap: 18px; }
+  section { padding: 65px 0; }
 }
 </style>
 </head>
@@ -102,58 +248,167 @@ footer a {
 <body>
 
 <header>
-    <div class="logo">Football Mates</div>
+  <div class="container nav">
+    <a class="logo" href="#">FOOTBALL<span>MATES.</span></a>
     <nav>
-        <a href="#features">Features</a>
-        <a href="#contact">Contact</a>
+      <a href="#how">How it works</a>
+      <a href="#competition">Competition</a>
+      <a href="#ai">AI Predictions</a>
+      <a href="#about">About</a>
+      <a href="#join" class="nav-button">Get started</a>
     </nav>
+    <a class="menu" href="#join">START</a>
+  </div>
 </header>
 
-<section class="hero">
-    <h1>Better Football.<br><span>Better Coaching.</span></h1>
-    <p>
-        Football Mates is your coaching companion,
-        designed to help football coaches plan,
-        organize and develop their teams.
-    </p>
-    <a href="#features" class="button">Discover Football Mates</a>
-</section>
+<main>
 
-<section class="features" id="features">
-    <h2>Everything for Football Coaches</h2>
+<div class="hero">
+  <div class="container">
+    <div class="eyebrow">Football is better with friends</div>
+    <h1>PREDICT.<br><span>COMPETE.</span><br>BRAG.</h1>
+    <p class="hero-description">
+      Think you know football? Put your knowledge to the test.
+      Predict scores, challenge your mates and climb the rankings.
+    </p>
+    <div class="buttons">
+      <a href="#join" class="button primary">Join Football Mates</a>
+      <a href="#how" class="button secondary">Discover how it works</a>
+    </div>
+    <p class="hero-note">No gambling. No money bets. Just football and bragging rights.</p>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="container stats-grid">
+    <div class="stat">
+      <strong>YOUR FRIENDS</strong>
+      <small>Your competition</small>
+    </div>
+    <div class="stat">
+      <strong>EVERY POINT COUNTS</strong>
+      <small>Predict and climb</small>
+    </div>
+    <div class="stat">
+      <strong>BRAGGING RIGHTS</strong>
+      <small>The ultimate prize</small>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Simple. Competitive. Football.</div>
+      <h2>How Football Mates works</h2>
+      <p>Everything you need to turn watching football into a competition with your friends.</p>
+    </div>
 
     <div class="cards">
-        <div class="card">
-            <h3>Tactical Board</h3>
-            <p>Create formations, organize players and develop tactical ideas.</p>
-        </div>
-
-        <div class="card">
-            <h3>Training Planner</h3>
-            <p>Organize training sessions and build your coaching plans.</p>
-        </div>
-
-        <div class="card">
-            <h3>Match Preparation</h3>
-            <p>Prepare matches, analyze opponents and organize your team.</p>
-        </div>
-
-        <div class="card">
-            <h3>Coach Anywhere</h3>
-            <p>Keep your football coaching resources organized in one place.</p>
-        </div>
+      <div class="card">
+        <div class="card-number">01 / PREDICT</div>
+        <h3>Call the score</h3>
+        <p>Make your predictions before kick-off. Back your football knowledge and see how accurate you really are.</p>
+      </div>
+      <div class="card">
+        <div class="card-number">02 / COMPETE</div>
+        <h3>Challenge your mates</h3>
+        <p>Create your own private competition and invite your friends. Everyone competes on the same leaderboard.</p>
+      </div>
+      <div class="card">
+        <div class="card-number">03 / CLIMB</div>
+        <h3>Earn your points</h3>
+        <p>Collect points for your predictions, follow your progress and work your way to the top.</p>
+      </div>
     </div>
+  </div>
 </section>
 
-<footer id="contact">
-    <p>Football Mates</p>
-    <p>Football coaching made smarter.</p>
+<section class="competition" id="competition">
+  <div class="container competition-grid">
+    <div>
+      <div class="eyebrow">It's personal now</div>
+      <h2>Your mates.<br>Your league.<br>Your bragging rights.</h2>
+      <p>
+        Forget competing against thousands of strangers.
+        Football Mates is about the people you know.
+        Create private groups, compare points and settle
+        the age-old question: who actually knows football?
+      </p>
+      <a href="#join" class="button primary">Start competing</a>
+    </div>
+
+    <div class="leaderboard">
+      <h3>YOUR FRIENDS LEADERBOARD</h3>
+      <div class="player">
+        <div class="player-name"><span class="rank">01</span><strong>Top Predictor</strong></div>
+        <span class="points">125 pts</span>
+      </div>
+      <div class="player">
+        <div class="player-name"><span class="rank">02</span><strong>Football Expert</strong></div>
+        <span class="points">112 pts</span>
+      </div>
+      <div class="player">
+        <div class="player-name"><span class="rank">03</span><strong>Sunday Manager</strong></div>
+        <span class="points">98 pts</span>
+      </div>
+      <div class="player">
+        <div class="player-name"><span class="rank">04</span><strong>Lucky Guess</strong></div>
+        <span class="points">87 pts</span>
+      </div>
+      <p style="margin-top:18px;font-size:12px;color:#899194">
+        Illustrative leaderboard. Actual rankings depend on predictions and points earned.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="ai-section" id="ai">
+  <div class="container">
+    <div class="ai-box">
+      <div class="eyebrow">A little artificial intelligence</div>
+      <h2>Think you've got an edge?</h2>
+      <p>
+        Football knowledge meets AI predictions.
+        Get an additional perspective on upcoming matches
+        and use it to inform your own predictions.
+        The final call is always yours.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container section-heading">
+    <div class="eyebrow">Football brings us together</div>
+    <h2>More than just predictions.</h2>
     <p>
-        <a href="mailto:footballmateapp@gmail.com">
-        Contact Support
-        </a>
+      Football Mates is built around the passion of football
+      and the competition between friends. No bookmakers,
+      no financial stakes, no gambling. Just points,
+      friendly rivalry and the satisfaction of getting it right.
     </p>
-    <p>© 2026 Football Mates. All rights reserved.</p>
+  </div>
+</section>
+
+<div class="final-cta" id="join">
+  <div class="eyebrow">The next match is waiting</div>
+  <h2>Make your predictions.<br><span style="color:var(--lime)">Beat your mates.</span></h2>
+  <p>Football is better when there's something to play for.</p>
+  <a href="mailto:hello@footballmates.app" class="button primary">Get in touch</a>
+  <p style="font-size:12px;margin-top:20px">
+    App download links coming soon.
+  </p>
+</div>
+
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <div class="logo">FOOTBALL<span>MATES.</span></div>
+    <div>Football is better with friends.</div>
+    <div>© 2026 Football Mates. All rights reserved.</div>
+  </div>
 </footer>
 
 </body>
